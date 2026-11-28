@@ -3,9 +3,9 @@
 </p>
 <p align="center">
   <a href="./AGPL-LICENSE.md"><img src="https://img.shields.io/badge/license-AGPL--3.0-red.svg" alt="License: AGPL-3.0" /></a>
-  <img src="https://img.shields.io/github/v/release/dominicquaiser/proxima-red?sort=semver&amp;color=green" alt="GitHub release (latest SemVer)" />
+  <img src="https://img.shields.io/github/v/release/dominicquaiser/proxima-red?sort=semver&amp;color=green&amp;style=flat" alt="GitHub release (latest SemVer)" />
   <img src="https://img.shields.io/badge/python-3.13-blue.svg" alt="Python 3.13" />
-  <img src="https://img.shields.io/badge/django-5.2-blue.svg" alt="Django 5.2" />
+  <img src="https://img.shields.io/badge/django-5.2-blue" alt="Django 5.2" />
 </p>
 
 ---
@@ -26,25 +26,25 @@ Even a full database compromise yields nothing readable. There is no key to stea
 
 ## Features
 
-**Password sharing**
+Share passwords and notes without an account. Set links to expire after 60 minutes, 24 hours, 7 days or 4 weeks.
 
-- Paste a password, API key, PGP key, SSH key, or any other secret
-- Optional encrypted title
-- Expiry: 60 minutes · 24 hours · 7 days · 4 weeks
-- Share a single-use link; the secret is gone when it expires
+### Password sharing with [pass·]
 
-**Markdown notes**
+- Share passwords, API keys, PGP keys, SSH keys and other secrets through end-to-end encrypted links.
+- Add an optional title. Your browser encrypts it alongside the secret.
 
-- Write Markdown in the browser and share an encrypted snapshot as a link, or an explicit plain-text one
-- Or share an editable live link: edits merge client-side in a CRDT, with live cursors, so the server still only relays ciphertext
-- Signed in, notes can be saved to an encrypted vault with folders, search, and a trash window
+### Markdown notes with [note·]
 
-**Authenticated vault**
+- Write Markdown in your browser with a live preview and syntax highlighting for code blocks. Download your work as a `.md` file.
+- Share a read-only copy with end-to-end encryption, or choose a plain-text link that the server can read.
+- Collaborate in real time with an end-to-end encrypted editable link. Edits sync automatically, and you can see each collaborator’s cursor.
 
-- Sign up with just a password; you receive a randomly generated 8-digit ID
-- Your vault data is encrypted client-side using a key derived from your password via PBKDF2-SHA256
-- The server holds ciphertext only — a forgotten password means data is unrecoverable, by design
-- Manage and search your shares across sessions
+### Encrypted vaults
+
+- Sign up for both tools with just a password. You’ll receive a randomly generated 8-digit ID to sign in.
+- Access both vaults across devices. Your browser encrypts vault data using a key derived from your password with PBKDF2-SHA256.
+- Search and tag your saved shares in the password vault, and revoke links before they expire.
+- Organize saved notes into folders and search by note or folder name. Restore notes from Trash for up to seven days.
 
 ## Tech stack
 
@@ -122,6 +122,6 @@ proxima·red is free and open source. If you find it useful, a small donation he
 
 ## Contact
 
-Questions or support: [signal@proxima.red](mailto:signal@proxima.red)
+Questions: [signal@proxima.red](mailto:signal@proxima.red)
 
 Security reports: [SECURITY.md](./SECURITY.md)

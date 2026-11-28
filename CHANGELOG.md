@@ -7,28 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.1.0] — 2026-11-28
+
 ### Added
 
-- `delete_note` management command for takedown requests: deletes one shared note or live note by the UUID in its link, as `delete_share` does for password shares (see *Takedown requests* in `docs/deployment.md`).
-- `[note·]` vault notes are named after their title (the first heading or line) when saved, and the name follows later title changes. A note you rename keeps your name. Existing notes still called `untitled.md` take their title the next time they are saved.
+- On phones, the `[note·]` editor, live notes, and the note vault have a toolbar with Markdown shortcuts, an expandable row of tools, and an edit/preview toggle.
+- `[note·]` vault notes are named after their first line and renamed when it changes, unless you've renamed them yourself. Older `untitled` notes pick up their title on the next save.
+- `delete_note` removes a shared or live note by its link UUID (`--dry-run` to preview). [Takedown requests](docs/deployment.md#takedown-requests)
 
 ### Changed
 
-- On phones and other narrow screens, `[note·]` live notes show each collaborator's name beside their cursor in the same style as on desktop: to the right, or to the left when the line has no room. It used to sit in a small tab above the cursor. Collaborators on the same line share one row of names.
+- The site and note pages share one mobile menu, with account and vault links for the active tool. Animations respect reduced-motion preferences.
+- On narrow screens, live notes show collaborator names beside their cursors.
 
 ### Fixed
 
-- **Vault changes could be lost.** `[pass·]` skipped a change made while another save was still running, so it was gone after a reload. `[note·]` could run two saves at once and keep the older one. Both vaults now save one change at a time and send changes made in the meantime right after.
-- A failed vault save restores the last confirmed state. If a `[pass·]` save response is lost, the vault checks the stored data and retries any unconfirmed save on reload before accepting further changes. A definite rejection still revokes a newly created share.
-- A `[pass·]` vault whose saved links can't be decrypted, for example after an interrupted password change, now offers to start a new list. The reset applies only to the version that couldn't be decrypted.
-- Changes made while a vault is still loading are refused instead of replacing everything stored.
-- Restoring a `[note·]` vault note during a pending save no longer leaves it scheduled for automatic deletion. Trash operations, including folder deletions, now finish in order.
-- Opening or starting another note while a new `[note·]` vault note is still saving no longer mixes the two up. The new note keeps its own name, and the next save goes to the note that is open.
-- `[note·]` preserves line breaks in previews and shared notes instead of collapsing them into spaces.
-- The `[note·]` editor cursor stays visible while typing or moving it; blinking resumes when editing pauses.
-- Deleting or typing in the middle of a long `[note·]` note no longer scrolls the line you are editing to the bottom of the window. In a live note, a collaborator's edit no longer scrolls other readers back to the top.
-- Downloaded `[note·]` files keep letters such as ä, ö, ü and ß in their names instead of dropping them.
-- Opening a password share removes the key from the address bar straight away, not only once the secret is revealed or copied.
+- Both vaults save in order and only after stored data has loaded. A failed save restores the last confirmed state.
+- The `[pass·]` vault rejects stale saves, retries interrupted saves on reload, and revokes a new share if its save is rejected. When saved links can't be decrypted, it offers to start a new list.
+- `[note·]` vault: Trash actions, including folder deletions, apply in order, and restored notes leave the deletion schedule. Switching notes while one is saving no longer misnames it or sends the next save to the wrong note.
+- The note editor keeps the cursor in view and holds your place in long notes. Live notes keep your scroll position when edits come in.
+- Note names and `.md` downloads keep letters and digits from any script (e.g. ä, ß).
+
+### Security
+
+- Password share pages clear the decryption key from the address bar as soon as the share loads.
 
 ## [2.0.0] — 2026-10-26
 
@@ -113,7 +115,8 @@ Adds a second tool, **`[note·]`**, on the `note.` subdomain alongside `[pass·]
 - Automated deletion of expired shares via a management command (`delete_expired`)
 - Rate limiting on auth and share endpoints
 
-[Unreleased]: https://github.com/dominicquaiser/proxima-red/compare/2.0.0...HEAD
+[Unreleased]: https://github.com/dominicquaiser/proxima-red/compare/2.1.0...HEAD
+[2.1.0]: https://github.com/dominicquaiser/proxima-red/compare/2.0.0...2.1.0
 [2.0.0]: https://github.com/dominicquaiser/proxima-red/compare/1.1.0...2.0.0
 [1.1.0]: https://github.com/dominicquaiser/proxima-red/compare/1.0.0...1.1.0
 [1.0.0]: https://github.com/dominicquaiser/proxima-red/releases/tag/1.0.0
